@@ -1,0 +1,6 @@
+{
+  "name": "Copper Ledger",
+  "description": "Personal-use, local-first expense calculator and tracker with Obsidian Ledger & Burnished Copper aesthetics, offline IndexedDB storage, smart inline keypad, and live budget analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

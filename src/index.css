@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light Mode — "Warm Alabaster & Deep Pine" */
+  --bg-canvas: #F6F2EA;
+  --bg-surface: #FFFDF9;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-surface-muted: #EFE9DD;
+  --bg-surface-hover: #EAE2D3;
+  --bg-nav: rgba(255, 253, 249, 0.92);
+  --border-subtle: #E5DEC9;
+  --border-strong: #D4CBB2;
+  --text-primary: #1B1917;
+  --text-secondary: #6B655C;
+  --text-muted: #7F786E;
+  --accent-primary: #1E4D3B;
+  --accent-primary-hover: #163C2E;
+  --accent-primary-soft: rgba(30, 77, 59, 0.11);
+  --accent-primary-ink: #FFFDF9;
+  --accent-copper: #C86432;
+  --accent-copper-soft: rgba(200, 100, 50, 0.12);
+  --accent-brass: #B88628;
+  --accent-brass-soft: rgba(184, 134, 40, 0.14);
+  --accent-income: #2E7A56;
+  --accent-income-soft: rgba(46, 122, 86, 0.12);
+  --accent-expense: #B94242;
+  --accent-expense-soft: rgba(185, 66, 66, 0.12);
+  --shadow-card: 0 1px 2px rgba(27, 25, 23, 0.04), 0 8px 24px -12px rgba(27, 25, 23, 0.08);
+  --shadow-fab: 0 10px 24px -6px rgba(30, 77, 59, 0.42);
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark Mode — "Espresso Obsidian & Burnished Copper" */
+  --bg-canvas: #12110F;
+  --bg-surface: #1C1A17;
+  --bg-surface-elevated: #23201C;
+  --bg-surface-muted: #26221E;
+  --bg-surface-hover: #2E2924;
+  --bg-nav: rgba(24, 22, 19, 0.92);
+  --border-subtle: #2C2823;
+  --border-strong: #3B352E;
+  --text-primary: #F4EFE6;
+  --text-secondary: #9C9488;
+  --text-muted: #8E867B;
+  --accent-primary: #D97742;
+  --accent-primary-hover: #E08451;
+  --accent-primary-soft: rgba(217, 119, 66, 0.15);
+  --accent-primary-ink: #12110F;
+  --accent-copper: #D97742;
+  --accent-copper-soft: rgba(217, 119, 66, 0.15);
+  --accent-brass: #D8A84E;
+  --accent-brass-soft: rgba(216, 168, 78, 0.16);
+  --accent-income: #4F9D75;
+  --accent-income-soft: rgba(79, 157, 117, 0.15);
+  --accent-expense: #D65A5A;
+  --accent-expense-soft: rgba(214, 90, 90, 0.16);
+  --shadow-card: 0 1px 0 rgba(244, 239, 230, 0.03) inset, 0 14px 30px -18px rgba(0, 0, 0, 0.65);
+  --shadow-fab: 0 12px 28px -8px rgba(217, 119, 66, 0.48);
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
+    overflow-x: clip;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area bottom padding utility for Android gesture bar / iOS home indicator */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

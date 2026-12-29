@@ -1,0 +1,15 @@
+{
+	"appId": "com.copperledger.app",
+	"appName": "Copper Ledger",
+	"webDir": "dist",
+	"backgroundColor": "#12110F",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {
+		"backgroundColor": "#12110F",
+		"allowMixedContent": false,
+		"captureInput": true,
+		"webContentsDebuggingEnabled": false
+	}
+}
